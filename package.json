@@ -1,0 +1,14 @@
+{
+  "name": "urbancart-ecommerce",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["frontend", "backend"],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,blue \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm --workspace backend run dev",
+    "dev:web": "npm --workspace frontend run dev",
+    "build": "npm run build --workspace backend && npm run build --workspace frontend",
+    "start": "npm --workspace backend run start"
+  },
+  "devDependencies": { "concurrently": "^9.1.2" }
+}
