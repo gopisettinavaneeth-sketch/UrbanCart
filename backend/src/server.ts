@@ -19,6 +19,7 @@ app.use(cors({ origin: (origin, callback) => !origin || allowedOrigins.includes(
 app.use(express.json({ limit: '100kb' }));
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: 'draft-8', legacyHeaders: false }));
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: 'draft-8', legacyHeaders: false }));
+app.get('/', (_req, res) => res.redirect('/api/health'));
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', name: 'UrbanCart API' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
